@@ -16,11 +16,18 @@ process.on('unhandledRejection', (err) => {
 const app = express();
 
 // ✅ Allow common dev origins
-app.use(
-  cors({
-    origin: ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:5173'],
-  })
-);
+
+app.use(cors({
+  origin: [
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "https://69408298395672000832e72a--melodious-melomakarona-37f9de.netlify.app"
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  credentials: true
+}));
+
+
 
 app.use(express.json());
 
