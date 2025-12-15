@@ -18,14 +18,23 @@ const app = express();
 // ✅ Allow common dev origins
 
 app.use(cors({
-  origin: [
-    "http://localhost:3000",
-    "http://localhost:5173",
-    "https://69408298395672000832e72a--melodious-melomakarona-37f9de.netlify.app"
-  ],
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+
+    if (
+      origin.includes("netlify.app") ||
+      origin === "http://localhost:3000" ||
+      origin === "http://localhost:5173"
+    ) {
+      return callback(null, true);
+    }
+
+    callback(new Error("Not allowed by CORS"));
+  },
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   credentials: true
 }));
+
 
 
 
